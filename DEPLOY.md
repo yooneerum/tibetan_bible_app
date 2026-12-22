@@ -102,8 +102,48 @@ flutter build apk --release
 
 ---
 
-## 7. 배포
+## 7. 배포 (GitHub 릴리스)
 
-`app-release.apk`를 구글 드라이브 등에 올려 공유한다.
+APK는 GitHub 저장소의 **Releases** 페이지에 올린다. README의 다운로드 안내도 이 페이지를 가리킨다.
 
-사용자에게는 **기존 앱을 지우지 말고 그 위에 설치**하라고 안내한다.
+### 7-1. APK 이름 바꿔서 복사
+
+`app-release.apk`는 이름만으로 버전을 알 수 없으니, `pubspec.yaml`의 앱 버전을 붙여 복사한다.
+
+```bash
+cp build/app/outputs/flutter-apk/app-release.apk ~/Desktop/tibetan_bible_v1.0.2.apk
+```
+
+### 7-2. 릴리스 만들기
+
+1. https://github.com/yooneerum/tibetan_bible_app 접속
+2. 오른쪽 **Releases** → **Draft a new release**
+3. **Choose a tag**: `v` + 앱 버전 (예: `v1.0.2`) 입력 → **Create new tag ... on publish** 선택. Target은 `main` 그대로 둔다.
+   - 4단계에서 커밋한 뒤 **푸시까지 했는지** 먼저 확인한다. 태그는 GitHub에 올라가 있는 최신 커밋에 붙는다.
+4. **Release title**: 예) `v1.0.2 (본문 v14)`
+5. **설명**: 이번에 바뀐 내용. `수정사항 워드파일/verN.docx` 메모를 참고한다.
+
+```
+- 본문 맞춤법 수정
+- 외래어 표시 수정
+
+기존 앱 위에 그대로 설치하면 업데이트되며, 북마크·하이라이트·기록은 유지됩니다.
+```
+
+6. **Attach binaries** 상자에 7-1의 APK를 끌어다 놓고, 업로드가 끝날 때까지 기다린다.
+7. **Publish release** 클릭. 발행하면 누구나 볼 수 있으니 누르기 전에 한 번 더 확인한다.
+
+### 7-3. 사용자 안내
+
+사용자에게는 **기존 앱을 지우지 말고 그 위에 설치**하라고 안내한다. 지우고 설치하면 북마크·하이라이트·기록이 사라진다.
+
+### 참고: 버전과 태그 맞추기
+
+| 무엇 | 어디 | 예 |
+| --- | --- | --- |
+| 앱 버전 | `pubspec.yaml` | `1.0.2+14` |
+| 릴리스 태그 | GitHub Releases | `v1.0.2` |
+| APK 파일 이름 | 7-1 | `tibetan_bible_v1.0.2.apk` |
+| 본문 DB 버전 | `lib/database_helper.dart` | `14` (본문을 고쳤을 때만 올림) |
+
+같은 태그로 릴리스를 두 번 만들 수는 없다. 새로 배포할 때는 `pubspec.yaml` 앱 버전을 먼저 올리고, 그 버전으로 태그를 만든다.
