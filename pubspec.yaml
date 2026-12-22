@@ -2,7 +2,7 @@ name: tibetan_bible_app
 description: "A new Flutter project."
 publish_to: 'none'
 
-version: 1.0.1+2
+version: 1.0.2+14
 
 environment:
   sdk: ^3.10.0
@@ -37,4 +37,3 @@ flutter:
     - assets/bible.db
     - assets/nlk_qr.png
     - assets/foreign_words.json
-    - assets/words.txt
