@@ -9,7 +9,7 @@ class DatabaseHelper {
   static Database? _db;
 
   //본문 수정 시 bible.db 업데이트_user.db는 업데이트 되지 않음
-  static const int bibleDbVersion = 12;
+  static const int bibleDbVersion = 13;
 
   DatabaseHelper._internal();
 
