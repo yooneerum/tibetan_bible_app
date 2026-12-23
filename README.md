@@ -11,6 +11,12 @@ This app is designed for native Tibetan speakers and learners who want to read t
 
 ---
 
+## 🎬 Demo
+
+<!-- DEMO_VIDEO -->
+
+---
+
 ## ✨ Features
 
 - 📚 Read the Tibetan New Testament completely offline
@@ -23,12 +29,6 @@ This app is designed for native Tibetan speakers and learners who want to read t
 - 🔠 Adjustable font size
 - ⚡ Fast local SQLite database
 - 📱 Clean and simple user interface
-
----
-
-## 📸 Screenshots
-
-> Screenshots will be added soon.
 
 ---
 
